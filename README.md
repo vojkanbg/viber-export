@@ -38,6 +38,22 @@ Viber Export je Windows aplikacija za pregled poruka iz Viber ZIP arhive i izvoz
 
 **Jezici interfejsa:** srpski, engleski i grčki.
 
+### Snimci ekrana
+
+Sva tri snimka prikazuju isti izmišljeni razgovor.
+
+**Pregled razgovora.** Kada izabereš poruku u tabeli, njen ceo tekst se prikazuje ispod.
+
+![Tabela poruka sa izabranom porukom i njenim punim tekstom ispod tabele](docs/screenshots/conversation.png)
+
+**Statistika.** Tabela prikazuje koliko je poruka poslao svaki učesnik, a grafikon koliko je poruka razmenjeno svake nedelje.
+
+![Broj poruka po učesniku i grafikon nedeljne aktivnosti](docs/screenshots/statistics.png)
+
+**HTML izvoz.** Sačuvani razgovor možeš da otvoriš u pregledaču i bez interneta. Statistika, grafikon i poruke prikazani su na jednoj strani.
+
+![HTML izveštaj otvoren u pregledaču sa statistikom, grafikonom i tabelom poruka](docs/screenshots/html-export.png)
+
 ### Kako se koristi
 
 1. Preuzmi i raspakuj ZIP sa programom. Ako nemaš Python, instaliraj Python 3.10 ili noviji za Windows sa opcijom Tcl/Tk. Dodatni paketi nisu potrebni.
