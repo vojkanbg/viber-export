@@ -22,7 +22,10 @@ The same fictional conversation is shown throughout. Svi snimci prikazuju isti i
 
 ## Getting started
 
-1. Download and extract the repository ZIP. Install Python 3.10 or later with Tcl/Tk for Windows if needed. No additional Python packages are required.
+1. Download and extract the repository ZIP. If Python 3.10 or later is already installed, try **_Start.cmd**. If the language selection window opens, continue to step 2.
+   - **Download Python:** Open the [official Python downloads for Windows](https://www.python.org/downloads/windows/). Under a stable **Python 3.13.x** release, choose **Windows installer (64-bit)** for a typical Intel or AMD PC.
+   - **Install:** Open the downloaded `.exe`. On the first screen, **Install Now** includes Tcl/Tk by default. Tcl/Tk is the part of Python that displays the app’s windows.
+   - **To check the setting yourself:** On the first screen choose **Customize installation**. On the next screen, **Optional Features**, make sure **tcl/tk and IDLE** is checked. Click **Next**, then **Install**. If this version is already installed, reopen the same installer and choose **Modify** to reach that checkbox.
 2. Double-click **_Start.cmd** and choose your language.
 3. If you already have your message-history ZIP, click **Open phone ZIP**. Otherwise, follow the five steps on the home screen. The history-export option is available only on some mobile Viber versions.
 4. Double-click a conversation to search, sort, copy, or wrap messages. Open **Statistics** to see message counts by sender and activity by day, week, or month.
@@ -56,7 +59,10 @@ Sva tri snimka prikazuju isti izmišljeni razgovor.
 
 ### Kako se koristi
 
-1. Preuzmi i raspakuj ZIP sa programom. Ako nemaš Python, instaliraj Python 3.10 ili noviji za Windows sa opcijom Tcl/Tk. Dodatni paketi nisu potrebni.
+1. Preuzmi i raspakuj ZIP sa programom. Ako već imaš Python 3.10 ili noviji, pokreni **_Start.cmd**. Ako se otvori prozor za izbor jezika, instalacija je u redu i možeš odmah da izabereš jezik.
+   - **Preuzmi Python:** Otvori [zvaničnu stranicu za preuzimanje Pythona za Windows](https://www.python.org/downloads/windows/). Pronađi stabilno izdanje **Python 3.13.x** i, ako koristiš uobičajen računar sa Intel ili AMD procesorom, klikni na **Windows installer (64-bit)**.
+   - **Pokreni instalaciju:** Dvaput klikni na preuzeti `.exe` fajl. Na prvom ekranu možeš odmah da klikneš **Install Now**. Tcl/Tk, deo Pythona koji prikazuje prozore aplikacije, već je uključen u standardnu instalaciju.
+   - **Ako želiš da proveriš kvačicu:** Na prvom ekranu izaberi **Customize installation**. Na sledećem ekranu, **Optional Features**, proveri da je označeno **tcl/tk and IDLE**. Klikni **Next**, pa **Install**. Ako je ta verzija Pythona već instalirana, ponovo pokreni isti instalacioni fajl i klikni **Modify** da dođeš do iste kvačice.
 2. Pokreni **_Start.cmd** i izaberi jezik.
 3. Ako već imaš ZIP sa porukama, klikni **Otvori ZIP sa telefona**. Ako ga nemaš, prati pet koraka na početnom ekranu. Dostupnost izvoza istorije zavisi od verzije Vibera na telefonu.
 4. Dvaput klikni na razgovor. Poruke možeš da pretražuješ, sortiraš, kopiraš ili prelomiš u više redova. Kartica **Statistika** prikazuje broj poruka po pošiljaocu i aktivnost po danima, nedeljama ili mesecima.
