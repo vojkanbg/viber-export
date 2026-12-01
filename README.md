@@ -1,8 +1,24 @@
-# Viber Export
+﻿# Viber Export
 
 Browse a Viber message-history ZIP on Windows and export conversations to HTML, Excel (.xlsx), or CSV. The app processes messages locally and works offline. Exports contain message text only. Photos and attachments are not included.
 
 **Interface languages:** English, Serbian, and Greek.
+
+## Screenshots / Snimci ekrana
+
+The same fictional conversation is shown throughout. Svi snimci prikazuju isti izmišljeni razgovor.
+
+**Conversation / Razgovor** — Select a row to read the full message below the table. Izaberi red da pročitaš celu poruku ispod tabele.
+
+![Conversation window with a selected message and its full text below / Razgovor sa izabranom porukom](docs/screenshots/conversation.png)
+
+**Statistics / Statistika** — Message counts by sender and weekly activity. Broj poruka po pošiljaocu i po nedeljama.
+
+![Sender counts and weekly activity chart / Broj poruka po pošiljaocu i nedeljni grafikon](docs/screenshots/statistics.png)
+
+**HTML export / HTML izvoz** — The exported file opens in a browser with the chart and message table on one page. Izvezeni fajl prikazuje grafikon i tabelu poruka na istoj strani u pregledaču.
+
+![Offline HTML report with statistics and messages / Lokalni HTML izveštaj sa statistikom i porukama](docs/screenshots/html-export.png)
 
 ## Getting started
 
