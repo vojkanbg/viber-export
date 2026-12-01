@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.zip
+*.db
+*.sqlite*
+*.csv
+*.jsonl
+*.xlsx
+*.html

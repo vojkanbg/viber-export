@@ -1,0 +1,37 @@
+# Viber Export
+
+Browse a Viber message-history ZIP on Windows and export conversations to HTML, Excel (.xlsx), or CSV. The app processes messages locally and works offline. Exports contain message text only. Photos and attachments are not included.
+
+**Interface languages:** English, Serbian, and Greek.
+
+## Getting started
+
+1. Download and extract the repository ZIP. Install Python 3.10 or later with Tcl/Tk for Windows if needed. No additional Python packages are required.
+2. Double-click **_Start.cmd** and choose your language.
+3. If you already have your message-history ZIP, click **Open phone ZIP**. Otherwise, follow the five steps on the home screen. The history-export option is available only on some mobile Viber versions.
+4. Double-click a conversation to search, sort, copy, or wrap messages. Open **Statistics** to see message counts by sender and activity by day, week, or month.
+5. Choose **Export to HTML (recommended)** for a standalone, offline report with a chart and sortable messages. You can include or skip empty messages and “Photo message” placeholders. CSV and XLSX export the rows currently shown in the conversation.
+
+If you find the app useful, you can [support its development via PayPal](https://www.paypal.com/paypalme/VojkanCvijanovic).
+
+---
+
+## Srpski
+
+Viber Export je Windows aplikacija za pregled poruka iz Viber ZIP arhive i izvoz razgovora u HTML, Excel (.xlsx) ili CSV. Poruke se obrađuju na računaru. Aplikacija radi bez interneta. Izvoz sadrži tekst poruka. Slike i fajlovi nisu uključeni.
+
+**Jezici interfejsa:** srpski, engleski i grčki.
+
+### Kako se koristi
+
+1. Preuzmi i raspakuj ZIP sa programom. Ako nemaš Python, instaliraj Python 3.10 ili noviji za Windows sa opcijom Tcl/Tk. Dodatni paketi nisu potrebni.
+2. Pokreni **_Start.cmd** i izaberi jezik.
+3. Ako već imaš ZIP sa porukama, klikni **Otvori ZIP sa telefona**. Ako ga nemaš, prati pet koraka na početnom ekranu. Dostupnost izvoza istorije zavisi od verzije Vibera na telefonu.
+4. Dvaput klikni na razgovor. Poruke možeš da pretražuješ, sortiraš, kopiraš ili prelomiš u više redova. Kartica **Statistika** prikazuje broj poruka po pošiljaocu i aktivnost po danima, nedeljama ili mesecima.
+5. Izaberi **Izvezi u HTML (preporučeno)** za izveštaj sa grafikonom i tabelom koji možeš da otvoriš bez interneta. Sam biraš da li uključuješ prazne poruke i oznake „Photo message“. CSV i XLSX čuvaju redove trenutno prikazane u razgovoru.
+
+Ako ti program koristi, možeš [podržati razvoj donacijom preko PayPala](https://www.paypal.com/paypalme/VojkanCvijanovic).
+
+### Tests / Testovi
+
+Run / Pokreni: `python -m unittest -v`. Tests use synthetic conversations and open temporary Windows interface windows / Testovi koriste izmišljene razgovore i otvaraju probne prozore aplikacije.
