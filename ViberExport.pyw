@@ -77,7 +77,7 @@ def list_zip(path):
 class App:
     def __init__(self,root):
         self.root=root; self.source=None; self.chats=[]; self.shown=[]; self.selected=set(); self.busy=False; self.sort_column='name'; self.sort_reverse=False
-        root.title(tr('Viber Export 1.21 — pregled i izvoz razgovora','Viber Export 1.21 — conversation viewer')); root.geometry('920x810'); root.minsize(760,520)
+        root.title(tr('Viber Export 1.22 — pregled i izvoz razgovora','Viber Export 1.22 — conversation viewer')); root.geometry('920x810'); root.minsize(760,520)
         style=ttk.Style(root); style.configure('Title.TLabel',font=('Segoe UI',19,'bold')); style.configure('Note.TLabel',foreground='#555555'); style.configure('TButton',padding=7)
         frame=ttk.Frame(root,padding=18); frame.pack(fill='both',expand=True); self.frame=frame
         top=ttk.Frame(frame); top.pack(fill='x'); donation(top).pack(side='right')

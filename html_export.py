@@ -60,9 +60,10 @@ table{width:100%;border-spacing:0}
 th,td{padding:3px 7px;text-align:left;vertical-align:top;border-bottom:1px solid #dde2e8}
 th{position:sticky;top:0;background:#edf1f5;color:#293545}
 td:nth-child(1),td:nth-child(2),td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}
-td:last-child{width:65%;min-width:15em}
+#messages td:last-child{width:65%;min-width:15em}
 tr:nth-child(even){background:#f8fafb}
 p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.year-scroll{overflow-x:auto}.annual{width:auto}.annual td,.annual th{white-space:nowrap}.annual tbody tr:last-child{font-weight:bold}.annual tbody th{position:static;background:inherit}
 section{margin:10px 0;max-width:1050px}h2{font-size:15px;margin:10px 0 4px}ul{padding-left:20px;margin:4px 0}label{margin-right:12px}svg text{font:12px system-ui;fill:#455568}
 .donate{float:right;text-decoration:none;font-size:12px;border:1px solid #c9cdd2;color:#455568;padding:3px 9px;border-radius:4px}
 </style><body>""" + f'<a class="donate" href="{PAYPAL}" target="_blank" rel="noopener noreferrer">{tr("Doniraj","Donate")}</a><h1>'  + escape(title) + '</h1>')

@@ -29,6 +29,7 @@ def message_timestamp(row):
 
 def collect_stats(rows, included):
     senders = Counter()
+    annual = Counter()
     days = Counter()
     bounds = []
     missing = 0
@@ -48,20 +49,44 @@ def collect_stats(rows, included):
         if sender.casefold() == 'me':
             sender, phone = tr('Ja (Me)','Me'), ''
         senders[sender, phone] += 1
+        annual[(sender,phone), day.year if day else None] += 1
         if day:
             days[day.isoformat()] += 1
         else:
             missing += 1
-    return senders, days, bounds, missing
+    return senders, days, bounds, missing, annual
+
+
+def sender_table(senders, annual, bounds, missing):
+    years = list(range(bounds[0].year, bounds[1].year + 1)) if bounds else []
+    if missing:
+        years.append(None)
+    total_label = tr('Ukupno','Total','Σύνολο')
+    headers = [tr('Pošiljalac','Sender'), total_label]
+    headers.extend(str(year) if year else tr('Bez datuma','Unknown date') for year in years)
+    table = []
+    totals = Counter()
+    for person,count in senders.most_common():
+        name,phone = person
+        label = name + (' · '+phone if phone and phone!=name else '')
+        table.append([label,count,*[annual[person,year] for year in years]])
+    for (_,year),count in annual.items():
+        totals[year] += count
+    table.append([total_label,sum(senders.values()),*[totals[year] for year in years]])
+    return headers,table
 
 
 def summary(rows, included):
-    senders, days, bounds, missing = collect_stats(rows, included)
-    parts = [f'<section><h2>{tr("Poruke po pošiljaocu","Messages by sender")}</h2><p>{tr("Ukupno u izvozu","Exported messages")}: {sum(senders.values())}</p><ul>']
-    for (name, phone), count in senders.most_common():
-        label = name + (' · '+phone if phone and phone!=name else '')
-        parts.append(f'<li>{escape(label)}: <b>{count}</b></li>')
-    parts.append('</ul></section>')
+    senders, days, bounds, missing, annual = collect_stats(rows, included)
+    headers, table = sender_table(senders,annual,bounds,missing)
+    parts = [f'<section><h2>{tr("Poruke po pošiljaocu","Messages by sender")}</h2><div class="year-scroll"><table class="annual"><thead><tr>']
+    parts.extend('<th scope="col">'+escape(label)+'</th>' for label in headers)
+    parts.append('</tr></thead><tbody>')
+    for row in table:
+        parts.append('<tr><th scope="row">'+escape(row[0])+'</th>')
+        parts.extend(f'<td>{count}</td>' for count in row[1:])
+        parts.append('</tr>')
+    parts.append('</tbody></table></div></section>')
     if bounds:
         start, end = bounds
         years = ''.join(f'<option>{year}</option>' for year in range(start.year,end.year+1))

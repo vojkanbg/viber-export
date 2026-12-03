@@ -3,29 +3,32 @@ import tkinter as tk
 from tkinter import ttk
 from datetime import date, timedelta
 from languages import tr
-from statistics_html import collect_stats
+from statistics_html import collect_stats, sender_table
 
 
 class ConversationStats(ttk.Frame):
     def __init__(self, parent, rows):
         super().__init__(parent,padding=8)
-        senders, days, self.bounds, missing = collect_stats(rows, lambda row: True)
+        senders, days, self.bounds, missing, annual = collect_stats(rows, lambda row: True)
         self.days = {date.fromisoformat(key): value for key,value in days.items()}
         title = tr('Poruke po pošiljaocu','Messages by sender')
         ttk.Label(self,text=f'{title} ({sum(senders.values())})').pack(anchor='w')
         pane=ttk.Frame(self)
-        pane.pack(anchor='w')
-        table=ttk.Treeview(pane,columns=('sender','count'),show='headings',height=5)
-        table.heading('sender',text=tr('Pošiljalac','Sender'))
-        table.heading('count',text=tr('Poruke','Messages'))
-        table.column('sender',width=250,stretch=False)
-        table.column('count',width=72,stretch=False,anchor='w')
-        scroll=ttk.Scrollbar(pane,command=table.yview)
-        table.configure(yscrollcommand=scroll.set)
-        scroll.pack(side='right',fill='y')
-        table.pack(fill='x',expand=True)
-        for (name,phone), count in senders.most_common():
-            table.insert('','end',values=(' · '.join(filter(None,(name,phone))),count))
+        pane.pack(fill='x')
+        headers, values = sender_table(senders,annual,self.bounds,missing)
+        columns = ['sender','count',*[f'year{i}' for i in range(len(headers)-2)]]
+        table=ttk.Treeview(pane,columns=columns,show='headings',height=min(6,len(values)))
+        for col,label in zip(columns,headers):
+            table.heading(col,text=label,anchor='w')
+            table.column(col,width=250 if col=='sender' else 85,stretch=False,anchor='w')
+        horizontal=ttk.Scrollbar(pane,orient='horizontal',command=table.xview)
+        vertical=ttk.Scrollbar(pane,command=table.yview)
+        table.configure(xscrollcommand=horizontal.set,yscrollcommand=vertical.set)
+        pane.columnconfigure(0,weight=1)
+        table.grid(row=0,column=0,sticky='ew')
+        vertical.grid(row=0,column=1,sticky='ns')
+        horizontal.grid(row=1,column=0,sticky='ew')
+        for row in values:table.insert('','end',values=row)
         if missing:
             ttk.Label(self,text=tr('Bez prepoznatog datuma','Unknown date')+f': {missing}').pack(anchor='w')
         if not self.bounds:

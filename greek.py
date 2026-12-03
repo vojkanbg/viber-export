@@ -61,7 +61,7 @@ Excel workbook|Βιβλίο εργασίας Excel
 Invalid column count.|Μη έγκυρος αριθμός στηλών.
 Too many messages for one worksheet. Filter the conversation before exporting.|Υπερβολικά πολλά μηνύματα για ένα φύλλο εργασίας. Φιλτράρετε τη συνομιλία πριν από την εξαγωγή.
 Unrecognized message format. The original is available in the ZIP.|Άγνωστη μορφή μηνύματος. Το πρωτότυπο είναι διαθέσιμο στο ZIP.
-Viber Export 1.21 — conversation viewer|Viber Export 1.21 — προβολή συνομιλιών
+Viber Export 1.22 — conversation viewer|Viber Export 1.22 — προβολή συνομιλιών
 2. Open My Notes in Viber, paste the link and send it.|2. Ανοίξτε τις σημειώσεις σας (My Notes) στο Viber, επικολλήστε τον σύνδεσμο και στείλτε τον.
 3. On your phone, open My Notes and tap the link.|3. Στο τηλέφωνο, ανοίξτε το My Notes και πατήστε τον σύνδεσμο.
 4. Select “Email message history”. Share via Viber, choose your name or My Notes, and send yourself the ZIP.|4. Επιλέξτε «Email message history». Στην κοινοποίηση επιλέξτε Viber και το όνομά σας ή My Notes για να στείλετε το ZIP στον εαυτό σας.

@@ -58,7 +58,7 @@ class ReleaseTest(unittest.TestCase):
                 with patch("tkinter.filedialog.asksaveasfilename", return_value=str(output)), patch.object(html_export, "options", return_value=(False, False)):
                     if ext == "html":
                         view.save_html()
-                        wait_until(output.exists)
+                        wait_until(lambda: str(output) in view.feedback.get())
                     else:
                         view.save(ext)
                 if ext == "csv":
